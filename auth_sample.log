@@ -1,0 +1,9 @@
+# Synthetic sample events only; documentation IP ranges are used.
+2026-12-24T10:00:00Z 192.0.2.10 LOGIN_FAILED user=alice
+2026-12-24T10:01:00Z 192.0.2.10 LOGIN_FAILED user=alice
+2026-12-24T10:02:00Z 192.0.2.10 LOGIN_FAILED user=alice
+2026-12-24T10:03:00Z 192.0.2.10 LOGIN_FAILED user=alice
+2026-12-24T10:04:00Z 192.0.2.10 LOGIN_FAILED user=alice
+2026-12-24T10:05:00Z 192.0.2.10 LOGIN_SUCCESS user=alice
+2026-12-24T10:06:00Z 192.0.2.25 SUDO user=admin detail=package_update
+2026-12-24T10:07:00Z 192.0.2.40 LOGIN_SUCCESS user=dev
