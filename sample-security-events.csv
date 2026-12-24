@@ -1,0 +1,16 @@
+timestamp,type,user,source_ip,detail
+2026-12-24T09:01:12Z,login_failed,j.smith,198.51.100.24,Invalid password
+2026-12-24T09:01:34Z,login_failed,j.smith,198.51.100.24,Invalid password
+2026-12-24T09:01:55Z,login_failed,j.smith,198.51.100.24,Invalid password
+2026-12-24T09:02:18Z,login_failed,j.smith,198.51.100.24,Invalid password
+2026-12-24T09:04:02Z,login_success,j.smith,198.51.100.24,Authentication accepted
+2026-12-24T09:06:41Z,file_access,j.smith,198.51.100.24,Sensitive folder accessed
+2026-12-24T09:12:03Z,firewall_block,unknown,203.0.113.77,Outbound connection blocked
+2026-12-24T09:16:30Z,process_alert,svc-backup,10.0.0.18,Unusual script interpreter
+2026-12-24T09:21:08Z,login_success,m.lee,10.0.0.22,Authentication accepted
+2026-12-24T09:23:51Z,file_access,m.lee,10.0.0.22,Project document opened
+2026-12-24T09:30:11Z,login_failed,admin,192.0.2.66,Invalid password
+2026-12-24T09:30:29Z,login_failed,admin,192.0.2.66,Invalid password
+2026-12-24T09:30:48Z,login_failed,admin,192.0.2.66,Invalid password
+2026-12-24T09:35:10Z,firewall_block,unknown,203.0.113.77,Port scan pattern blocked
+2026-12-24T09:40:00Z,login_success,a.patel,10.0.0.31,Authentication accepted
