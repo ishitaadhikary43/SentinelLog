@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SentinelLog is a browser-based security log analyzer for defensive security learning.">
+  <title>SentinelLog | Security Log Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">S</span><span>sentinel<span class="brand-light">log</span><small>SECURITY OPERATIONS</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav active" href="#overview"><span>▦</span> Overview</a>
+      <a class="nav" href="#events"><span>≋</span> Event explorer</a>
+      <a class="nav" href="#findings"><span>⌁</span> Detection findings</a>
+      <a class="nav" href="#reports"><span>▤</span> Reports</a>
+      <div class="side-bottom">
+        <div class="lab-chip"><i></i><span>LOCAL ANALYSIS MODE</span></div>
+        <p>SentinelLog v1.0<br><span>Built for authorized defensive security learning.</span></p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">SECURITY OPERATIONS / OVERVIEW</div><h1>Security overview</h1></div>
+        <div class="top-actions"><span class="privacy"><i></i> Data stays in your browser</span><label class="upload-btn" for="fileInput">＋ Import logs</label><input id="fileInput" type="file" accept=".csv,text/csv"></div>
+      </header>
+
+      <section class="welcome-row">
+        <div><h2>Good day, Analyst.</h2><p>Here’s what’s happening across your analyzed security events.</p></div>
+        <div class="date-pill" id="todayLabel">LOCAL ANALYSIS</div>
+      </section>
+
+      <section class="metrics">
+        <article class="metric-card"><div class="metric-top"><span>TOTAL EVENTS</span><b class="metric-icon blue">≋</b></div><strong id="totalEvents">0</strong><small>Events loaded for analysis</small></article>
+        <article class="metric-card"><div class="metric-top"><span>FLAGGED EVENTS</span><b class="metric-icon amber">⚑</b></div><strong id="flaggedEvents">0</strong><small>Events matching detection rules</small></article>
+        <article class="metric-card"><div class="metric-top"><span>UNIQUE SOURCES</span><b class="metric-icon violet">◎</b></div><strong id="uniqueSources">0</strong><small>Distinct source IP addresses</small></article>
+        <article class="metric-card"><div class="metric-top"><span>FAILED LOGINS</span><b class="metric-icon red">↗</b></div><strong id="failedLogins">0</strong><small>Authentication failures observed</small></article>
+      </section>
+
+      <section class="content-grid" id="overview">
+        <article class="panel activity-panel">
+          <div class="panel-heading"><div><span class="eyebrow">EVENT DISTRIBUTION</span><h3>Activity snapshot</h3></div><span class="live-tag"><i></i> ANALYZED DATA</span></div>
+          <div class="chart-wrap"><div class="donut" id="donut"><div><strong id="donutTotal">0</strong><span>EVENTS</span></div></div><div class="legend" id="legend"></div></div>
+        </article>
+        <article class="panel signal-panel">
+          <div class="panel-heading"><div><span class="eyebrow">ANALYST ATTENTION</span><h3>Detection summary</h3></div><span class="small-count" id="findingCount">0 findings</span></div>
+          <div id="summaryList" class="summary-list"></div>
+        </article>
+      </section>
+
+      <section class="panel findings-panel" id="findings">
+        <div class="panel-heading"><div><span class="eyebrow">RULE-BASED DETECTION</span><h3>Detection findings</h3></div><button class="text-btn" id="exportFindings">Export findings ↓</button></div>
+        <div class="table-scroll"><table><thead><tr><th>SEVERITY</th><th>DETECTION</th><th>SOURCE IP</th><th>EVENTS</th><th>RECOMMENDED REVIEW</th></tr></thead><tbody id="findingsBody"></tbody></table></div>
+        <p class="table-note">Detection rules are educational heuristics. A flag is not proof of compromise; validate context before taking action.</p>
+      </section>
+
+      <section class="panel events-panel" id="events">
+        <div class="panel-heading"><div><span class="eyebrow">RAW TELEMETRY</span><h3>Recent events</h3></div><div class="table-tools"><input id="searchInput" type="search" placeholder="Search events…"><select id="typeFilter"><option value="all">All event types</option><option>login_failed</option><option>login_success</option><option>file_access</option><option>firewall_block</option><option>process_alert</option></select></div></div>
+        <div class="table-scroll"><table><thead><tr><th>TIMESTAMP</th><th>EVENT</th><th>USER</th><th>SOURCE IP</th><th>DETAIL</th><th>STATUS</th></tr></thead><tbody id="eventsBody"></tbody></table></div>
+        <div class="table-footer"><span id="eventCountLabel">Showing 0 events</span><button class="text-btn" id="showAll">Show all events</button></div>
+      </section>
+
+      <section class="panel report-panel" id="reports">
+        <div><span class="eyebrow">DOCUMENTATION</span><h3>Investigation report</h3><p>Export a concise summary of the currently loaded dataset, rule matches and analyst recommendations.</p></div>
+        <button class="primary-btn" id="downloadReport">Download investigation report ↗</button>
+      </section>
+      <footer>SentinelLog · Educational defensive security tool · Use only with logs you own or are authorized to analyze.</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
